@@ -1,0 +1,16 @@
+commands.experience.usage=/xp add|set <目标> <数值> [points|levels]；/xp query <目标> <points|levels>
+commands.experience.add.points.success.single=已为 %2$s 增加 %1$s 点经验
+commands.experience.add.points.success.multiple=已为 %2$s 名玩家增加 %1$s 点经验
+commands.experience.add.levels.success.single=已为 %2$s 增加 %1$s 级
+commands.experience.add.levels.success.multiple=已为 %2$s 名玩家增加 %1$s 级
+commands.experience.set.points.success.single=已将 %2$s 当前等级内的经验设为 %1$s
+commands.experience.set.points.success.multiple=已将 %2$s 名玩家当前等级内的经验设为 %1$s
+commands.experience.set.levels.success.single=已将 %2$s 的等级设为 %1$s
+commands.experience.set.levels.success.multiple=已将 %2$s 名玩家的等级设为 %1$s
+commands.experience.query.points=%s 当前等级内有 %s 点经验
+commands.experience.query.levels=%s 当前为 %s 级
+commands.experience.set.points.invalid=该经验点数超出所有目标的当前等级范围
+commands.experience.points.tooBig=总经验不得超过 %s
+commands.experience.levels.outOfRange=等级 %s 超出范围 %s～%s
+commands.experience.levels.invalidCurve=当前经验曲线的等级阈值无效
+argument.entity.toomany.players=只能指定一名玩家

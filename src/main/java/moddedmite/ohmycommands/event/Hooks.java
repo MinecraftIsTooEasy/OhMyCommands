@@ -28,6 +28,7 @@ public class Hooks {
         consumer.accept(new CommandDamage());
         consumer.accept(new CommandSetWorldSpawn());
         consumer.accept(new CommandDay());
+        consumer.accept(new CommandExperience());
     }
 
     public static boolean useFlintAxe(EntityPlayer player, float partial_tick, boolean ctrl_is_down) {
