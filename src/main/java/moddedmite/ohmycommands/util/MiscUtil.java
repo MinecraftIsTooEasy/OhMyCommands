@@ -8,13 +8,21 @@ import net.minecraft.ICommandSender;
 import net.minecraft.NumberInvalidException;
 
 import javax.annotation.Nullable;
-import java.awt.*;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.util.Collections;
 import java.util.List;
 
 public class MiscUtil {
+
+    /** Returns typed string suggestions using Minecraft's native last-word matching.
+     * @param args command arguments, including the word currently being completed
+     * @param candidates candidate strings in their desired display order
+     * @return matching strings in native order, as an unmodifiable list
+     */
+    public static List<String> completeLastWord(String[] args, String... candidates) {
+        List<?> matches = CommandBase.getListOfStringsMatchingLastWord(args, candidates);
+        return matches.stream().map(String.class::cast).toList();
+    }
+
     public static BlockPos parseBlockPos(ICommandSender sender, String[] args, int startIndex) {
         return new BlockPos(CommandBase.parseIntBounded(sender, args[startIndex], -30000000, 30000000), CommandBase.parseIntBounded(sender, args[startIndex + 1], 0, 256), CommandBase.parseIntBounded(sender, args[startIndex + 2], -30000000, 30000000));
     }
@@ -57,12 +65,6 @@ public class MiscUtil {
             }
             return Lists.newArrayList(s);
         }
-    }
-
-    public static void copyToClipBoard(String content) {
-        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-        StringSelection selection = new StringSelection(content);
-        clipboard.setContents(selection, null);
     }
 
     public static int[] chunkCoordinatesFromLong(long chunkLong) {

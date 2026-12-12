@@ -1,3 +1,98 @@
+commands.fail.emptyHanded=你没有手持物品
+
+commands.curse.usage=/curse <玩家> <add|clear> [诅咒名称]
+commands.curse.clear.notCursed=目标没有受到诅咒
+commands.curse.clear.success=已清除诅咒
+commands.curse.add.success=已添加诅咒：%s
+
+commands.damage.usage=/damage <损耗值>
+commands.damage.damageable=该物品没有耐久度
+
+commands.dimension.usage=/dimension <维度名称>
+commands.dimension.success=已传送至 %s
+commands.dimension.duplicateDestination=你已经在 %s
+commands.dimension.dimensionNotFound=未知维度
+
+commands.dimension.overWorld=主世界
+commands.dimension.hell=地狱
+commands.dimension.underWorld=地下世界
+commands.dimension.end=末地
+
+commands.enchant.clear.success=已清除附魔
+
+commands.fill.usage=/xfill <x1> <y1> <z1> <x2> <y2> <z2> <方块> [元数据] [更新标志]
+commands.fill.failed=填充失败
+commands.fill.success=填充成功
+
+commands.forceLoad.usage=/forceLoad <add|remove> [区块X 区块Z] [终点区块X 终点区块Z] | get [区块X 区块Z] | clear | remove all
+commands.forceLoad.clear=已移除维度 %2$d 的 %1$d 个强加载区块
+commands.forceLoad.add.success=已为维度 %2$d 添加 %1$d 个强加载区块
+commands.forceLoad.remove.success=已移除维度 %2$d 的 %1$d 个强加载区块
+commands.forceLoad.list=维度 %d：%d 个强加载区块：%s
+commands.forceLoad.forced=区块 [%d, %d] 已在维度 %d 强加载
+commands.forceLoad.notForced=区块 [%d, %d] 未在维度 %d 强加载
+commands.forceLoad.tooMany=每个维度或单次选择最多允许 %d 个强加载区块
+commands.forceLoad.add.unchanged=所选区块均已强加载
+commands.forceLoad.remove.unchanged=所选区块均未强加载
+
+commands.gamemode.fail.other=%s 没有使用 %s 模式的权限
+commands.gamemode.fail.self=你没有使用 %s 模式的权限
+
+commands.homo.usage=/homo [更新标志]
+commands.homo.fail.differentBlockID=所选区域的方块 ID 不一致
+commands.homo.fail.differentMetadata=所选区域的方块元数据不一致
+
+commands.locate.usage=/locate structure <结构名称> | /locate biome <群系名称>
+commands.locate.structureNotExist=未知结构：%s
+commands.locate.village.requirement=村庄需要满足以下生成条件：
+commands.locate.village.ironPickaxe=制作铁镐、铁战锤或更高级的工具
+commands.locate.village.day=村庄需要在第 60 天后生成
+commands.locate.village.tournament=锦标赛世界不会生成村庄
+commands.locate.notFound=在 %2$d 格的搜索范围内未找到 %1$s
+commands.locate.found=最近的 %s 位于 %s ，距离 %d 格
+
+commands.locate.biome.invalid=未知群系：%s
+commands.locate.biome.not_found=在 %2$d 格的搜索范围内未找到 %1$s
+commands.locate.biome.success=最近的 %s 位于 %s ，距离 %d 格
+
+commands.pos1.usage=/pos1
+commands.pos2.usage=/pos2
+commands.pos.pos1NotSet=尚未设置位置 1
+commands.pos.pos2NotSet=尚未设置位置 2
+commands.pos.pos1Set=已将位置 1 设为 %d, %d, %d
+commands.pos.pos2Set=已将位置 2 设为 %d, %d, %d
+
+commands.quality.usage=/quality <品质>
+commands.quality.hasQuality=该物品不支持品质
+commands.quality.success=已将品质设为 %s
+commands.quality.qualityNotFound=未知品质
+
+commands.stack.usage=/stack [次数] [更新标志]
+commands.stack.failed=堆叠失败
+commands.stack.success=已堆叠 %d 个方块
+
+commands.set.usage=/set <方块名称> [元数据] [更新标志]
+
+commands.setblock.usage=/setblock <x> <y> <z> <方块ID> [元数据] [更新标志]
+commands.setblock.noChange=没有发生变化
+commands.setblock.success=已设置方块
+
+commands.setWorldSpawn.usage=/setWorldSpawn [x y z]
+commands.setWorldSpawn.duplicate=指定位置已经是世界出生点
+commands.setWorldSpawn.fail=设置世界出生点失败
+commands.setWorldSpawn.success=已将世界出生点设为 %d, %d, %d
+
+commands.summon.usage=/summon <实体名称> [x] [y] [z]
+commands.summon.success=召唤成功
+commands.summon.failed=召唤失败
+
+commands.world.outOfWorld=位置超出世界范围
+
+commands.give.usage=/give <玩家> <物品> [数量] [数据值] [NBT数据]
+commands.give.notFound=不存在 ID 为 %d 的物品
+commands.give.success=已给予 %3$s %2$d 个 %1$s
+commands.give.tagError=NBT 数据解析失败：%s
+
 commands.experience.usage=/xp add|set <目标> <数值> [points|levels]；/xp query <目标> <points|levels>
 commands.experience.add.points.success.single=已为 %2$s 增加 %1$s 点经验
 commands.experience.add.points.success.multiple=已为 %2$s 名玩家增加 %1$s 点经验

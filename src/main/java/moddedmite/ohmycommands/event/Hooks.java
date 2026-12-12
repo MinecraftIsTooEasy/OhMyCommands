@@ -13,7 +13,6 @@ public class Hooks {
     public static void registerCommands(Consumer<ICommand> consumer) {
         consumer.accept(new CommandSummon());
         consumer.accept(new CommandLocate());
-        consumer.accept(new CommandLocateBiome());
         consumer.accept(new CommandCurse());
         consumer.accept(new CommandDimension());
         consumer.accept(new CommandFill());

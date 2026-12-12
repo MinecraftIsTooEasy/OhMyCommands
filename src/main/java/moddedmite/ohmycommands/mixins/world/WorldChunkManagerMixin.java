@@ -1,46 +1,40 @@
 package moddedmite.ohmycommands.mixins.world;
 
 import moddedmite.ohmycommands.api.BiomeAccessor;
-import net.minecraft.*;
+import net.minecraft.BiomeGenBase;
+import net.minecraft.ChunkPosition;
+import net.minecraft.WorldChunkManager;
+import net.minecraft.WorldChunkManagerHell;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Mixin(WorldChunkManager.class)
 public class WorldChunkManagerMixin implements BiomeAccessor {
-    @Shadow
-    private GenLayer genBiomes;
 
     @Override
-    public ChunkPosition omc$locateBiome(BiomeGenBase biome, int playerX, int playerZ, int radius) {
-        IntCache.resetIntCache();
-        int minX = playerX - radius >> 2;
-        int minZ = playerZ - radius >> 2;
-        int maxX = playerX + radius >> 2;
-        int maxZ = playerZ + radius >> 2;
-        int lengthX = maxX - minX + 1;
-        int lengthZ = maxZ - minZ + 1;
-        int[] biomesInts = this.genBiomes.getInts(minX, minZ, lengthX, lengthZ, playerZ);
-        List<ChunkPosition> valid = new ArrayList<>();
-        for (int var15 = 0; var15 < lengthX * lengthZ; ++var15) {
-            int var16 = minX + var15 % lengthX << 2;
-            int var17 = minZ + var15 / lengthX << 2;
-            BiomeGenBase var18 = BiomeGenBase.biomeList[biomesInts[var15]];
-            if (var18 == biome) valid.add(new ChunkPosition(var16, 0, var17));
-        }
-        ChunkPosition destination = null;
-        int dx, dz;
-        int distance = 1 << 30;
-        for (ChunkPosition chunkPosition : valid) {
-            dx = chunkPosition.x - playerX;
-            dz = chunkPosition.z - playerZ;
-            if (dx * dx + dz * dz < distance) {
-                destination = chunkPosition;
-                distance = dx * dx + dz * dz;
+    public ChunkPosition omc$locateBiome(BiomeGenBase biome, int x, int z, int radius) {
+        WorldChunkManager manager = (WorldChunkManager) (Object) this;
+        if (manager.getBiomeGenAt(x, z) == biome) return new ChunkPosition(x, 0, z);
+        if (manager.getClass() == WorldChunkManagerHell.class) return null;
+        // Modern horizontal sampling, adapted to MITE's two-dimensional biome map.
+        int step = 32;
+        ChunkPosition nearest = null;
+        long best = Long.MAX_VALUE;
+        for (int ring = 1; ring <= radius / step; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                int zStep = dx == -ring || dx == ring ? 1 : ring * 2;
+                for (int dz = -ring; dz <= ring; dz += zStep) {
+                    long distance = (long) dx * dx + (long) dz * dz;
+                    if (distance >= best) continue;
+                    int sampleX = x + dx * step;
+                    int sampleZ = z + dz * step;
+                    if (manager.getBiomeGenAt(sampleX, sampleZ) == biome) {
+                        nearest = new ChunkPosition(sampleX, 0, sampleZ);
+                        best = distance;
+                    }
+                }
             }
+            if (nearest != null && best < (long) (ring + 1) * (ring + 1)) return nearest;
         }
-        return destination;
+        return nearest;
     }
 }

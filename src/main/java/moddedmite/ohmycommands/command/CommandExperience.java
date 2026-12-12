@@ -18,6 +18,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static moddedmite.ohmycommands.util.MiscUtil.completeLastWord;
+
 /** Implements the modern experience command grammar using MITE's active experience curve. */
 public class CommandExperience extends CommandBase {
 
@@ -188,8 +190,4 @@ public class CommandExperience extends CommandBase {
         return List.of();
     }
 
-    private static List<String> completeLastWord(String[] args, String... candidates) {
-        List<?> matches = getListOfStringsMatchingLastWord(args, candidates);
-        return matches.stream().map(String.class::cast).toList();
-    }
 }

@@ -1,22 +1,33 @@
 package moddedmite.ohmycommands.structure.structures;
 
-import moddedmite.ohmycommands.structure.RegionStructure;
-import net.minecraft.*;
+import moddedmite.ohmycommands.structure.NativeStructure;
+import net.minecraft.BitHelper;
+import net.minecraft.ChatMessageComponent;
+import net.minecraft.DedicatedServer;
+import net.minecraft.EnumChatFormatting;
+import net.minecraft.ICommandSender;
+import net.minecraft.MapGenVillage;
+import net.minecraft.WorldInfo;
 import net.minecraft.server.MinecraftServer;
 
-import java.util.List;
+/** Locates native villages and explains MITE's generation prerequisites. */
+public class VillageStructure extends NativeStructure {
 
-public class VillageStructure extends RegionStructure {
-    public VillageStructure(String key, int spacing, int separation, int salt, List<BiomeGenBase> validBiomes) {
-        super(key, spacing, separation, salt, validBiomes);
+    /** Creates a server-side locator with the specified command key. */
+    public VillageStructure(String key) {
+        super(key, generator -> generator instanceof MapGenVillage, start -> true);
     }
 
     @Override
     public boolean checkCondition(ICommandSender iCommandSender) {
-        WorldInfo world_info = iCommandSender.getEntityWorld().getWorldInfo();
-        if (world_info.getVillageConditions() < WorldInfo.getVillagePrerequisites()) {
+        if (DedicatedServer.isTournament()) {
+            iCommandSender.sendChatToPlayer(ChatMessageComponent.createFromTranslationKey("commands.locate.village.tournament"));
+            return false;
+        }
+        WorldInfo worldInfo = iCommandSender.getEntityWorld().getWorldInfo();
+        if (worldInfo.getVillageConditions() < WorldInfo.getVillagePrerequisites()) {
             iCommandSender.sendChatToPlayer(ChatMessageComponent.createFromTranslationKey("commands.locate.village.requirement").setColor(EnumChatFormatting.YELLOW));
-            if (!BitHelper.isBitSet(world_info.getVillageConditions(), 16)) {
+            if (!BitHelper.isBitSet(worldInfo.getVillageConditions(), 16)) {
                 iCommandSender.sendChatToPlayer(ChatMessageComponent.createFromTranslationKey("commands.locate.village.ironPickaxe").setColor(EnumChatFormatting.YELLOW));
             }
             return false;

@@ -29,7 +29,10 @@
     "server.DedicatedServerMixin",
     "server.ItemInWorldManagerMixin",
     "server.ServerConfigurationManagerMixin",
-    "world.WorldChunkManagerMixin"
+    "world.WorldChunkManagerMixin",
+    "world.WorldMixin",
+    "world.WorldServerMixin",
+    "compat.MapGenHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

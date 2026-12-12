@@ -1,22 +1,19 @@
 package moddedmite.ohmycommands.structure.structures;
 
-import moddedmite.ohmycommands.structure.Structure;
-import net.minecraft.ChunkPosition;
+import moddedmite.ohmycommands.structure.NativeStructure;
+import net.minecraft.MapGenStronghold;
 import net.minecraft.World;
-import net.minecraft.server.MinecraftServer;
 
-public class StrongholdStructure extends Structure {
+/** Locates the world's native stronghold generator. */
+public class StrongholdStructure extends NativeStructure {
+
+    /** Creates a server-side locator with the specified command key. */
     public StrongholdStructure(String key) {
-        super(key);
+        super(key, generator -> generator instanceof MapGenStronghold, start -> true);
     }
 
     @Override
-    public ChunkPosition locateAt(World world, int blockX, int blockY, int blockZ) {
-        return world.findClosestStructure("Stronghold", blockX, blockY, blockZ);
-    }
-
-    @Override
-    public int getRadiusFeedback() {
-        return MinecraftServer.getServer().getEntityWorld().max_block_xz;
+    public int getRadiusFeedback(World world) {
+        return world.max_block_xz;
     }
 }

@@ -1,31 +1,76 @@
 package moddedmite.ohmycommands.util;
 
+import moddedmite.ohmycommands.reference.ModReference;
+import moddedmite.ohmycommands.unsafe.RICAccess;
 import net.minecraft.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 import static net.minecraft.CommandBase.parseInt;
 import static net.minecraft.CommandBase.parseIntBounded;
 
 public class NameIDTranslator {
+
+    private static final boolean RIC_BIOMES = ModReference.hasModVersion(ModReference.RIC, ">=1.5.7");
+    // Native aliases belong to these instances, never to numeric slots reused by other mods.
+    private static final Map<BiomeGenBase, String> BUILTIN_BIOME_KEYS = Map.ofEntries(
+            Map.entry(BiomeGenBase.ocean, "minecraft:ocean"),
+            Map.entry(BiomeGenBase.plains, "minecraft:plains"),
+            Map.entry(BiomeGenBase.desert, "minecraft:desert"),
+            Map.entry(BiomeGenBase.extremeHills, "minecraft:windswept_hills"),
+            Map.entry(BiomeGenBase.forest, "minecraft:forest"),
+            Map.entry(BiomeGenBase.taiga, "minecraft:taiga"),
+            Map.entry(BiomeGenBase.swampland, "minecraft:swamp"),
+            Map.entry(BiomeGenBase.river, "minecraft:river"),
+            Map.entry(BiomeGenBase.hell, "minecraft:nether_wastes"),
+            Map.entry(BiomeGenBase.sky, "minecraft:the_end"),
+            Map.entry(BiomeGenBase.frozenOcean, "minecraft:frozen_ocean"),
+            Map.entry(BiomeGenBase.frozenRiver, "minecraft:frozen_river"),
+            Map.entry(BiomeGenBase.icePlains, "minecraft:snowy_plains"),
+            Map.entry(BiomeGenBase.iceMountains, "minecraft:ice_mountains"),
+            Map.entry(BiomeGenBase.beach, "minecraft:beach"),
+            Map.entry(BiomeGenBase.desertHills, "minecraft:desert_hills"),
+            Map.entry(BiomeGenBase.forestHills, "minecraft:forest_hills"),
+            Map.entry(BiomeGenBase.taigaHills, "minecraft:taiga_hills"),
+            Map.entry(BiomeGenBase.extremeHillsEdge, "minecraft:extreme_hills_edge"),
+            Map.entry(BiomeGenBase.jungle, "minecraft:jungle"),
+            Map.entry(BiomeGenBase.jungleHills, "minecraft:jungle_hills"),
+            Map.entry(BiomeGenBase.underworld, "mite:underworld")
+    );
+
     public static BiomeGenBase getBiomeByText(ICommandSender iCommandSender, String text) {
         for (BiomeGenBase biomeGenBase : BiomeGenBase.biomeList) {
             if (biomeGenBase == null) continue;
-            if (biomeGenBase.biomeName.replace(" ", "").equalsIgnoreCase(text)) {
+            if (biomeGenBase.biomeName.replace(" ", "").equalsIgnoreCase(text)
+                    || text.equalsIgnoreCase(biomeKey(biomeGenBase))
+                    || text.equalsIgnoreCase(BUILTIN_BIOME_KEYS.get(biomeGenBase))) {
                 return biomeGenBase;
             }
         }
-        return BiomeGenBase.biomeList[parseInt(iCommandSender, text)];
+        if (!text.matches("[+-]?\\d+")) throw new CommandException("commands.locate.biome.invalid", text);
+        int id = parseIntBounded(iCommandSender, text, 0, BiomeGenBase.biomeList.length - 1);
+        return BiomeGenBase.biomeList[id];
     }
 
     public static String[] getBiomeTexts() {
         return Arrays.stream(BiomeGenBase.biomeList)
                 .filter(Objects::nonNull)
-                .map(x -> x.biomeName.replace(" ", ""))
-                .filter(x -> !x.startsWith("Sky") && !x.startsWith("Hell") && !x.startsWith("Underworld"))
+                .flatMap(biome -> {
+                    String key = biomeKey(biome);
+                    String name = biome.biomeName.replace(" ", "");
+                    return Stream.of(key, BUILTIN_BIOME_KEYS.get(biome), name).filter(Objects::nonNull);
+                })
+                .distinct()
+                .sorted()
                 .toArray(String[]::new);
+    }
+
+    private static String biomeKey(BiomeGenBase biome) {
+        return RIC_BIOMES ? RICAccess.getBiomeKey(biome) : null;
     }
 
     public static Enchantment getEnchantmentByText(ICommandSender iCommandSender, String text) {

@@ -5,6 +5,7 @@ commands.curse.clear.notCursed=Target is not cursed
 commands.curse.clear.success=Successfully cleared curse
 commands.curse.add.success=Successfully added curse: %s
 
+commands.damage.usage=/damage <damage>
 commands.damage.damageable=Item can not be damaged
 
 commands.dimension.usage=/dimension <name>
@@ -19,30 +20,43 @@ commands.dimension.end=end
 
 commands.enchant.clear.success=Successfully cleared enchantments
 
+commands.fill.usage=/xfill <x1> <y1> <z1> <x2> <y2> <z2> <block> [metadata] [updateType]
 commands.fill.failed=Fill failed
 commands.fill.success=Fill success
 
-commands.forceLoad.usage=/forceLoad <add|clear|get|remove> [x] [y]
-commands.forceLoad.clear=Successfully cleared force load list for dimension %d
-commands.forceLoad.add.success=Successfully force loaded chunk %d, %d for dimension %d
-commands.forceLoad.remove.success=Successfully cancelled chunk %d, %d for dimension %d
+commands.forceLoad.usage=/forceLoad <add|remove> [chunkX chunkZ] [toChunkX toChunkZ] | get [chunkX chunkZ] | clear | remove all
+commands.forceLoad.clear=Removed %d forced chunks in dimension %d
+commands.forceLoad.add.success=Added %d forced chunks in dimension %d
+commands.forceLoad.remove.success=Removed %d forced chunks in dimension %d
+commands.forceLoad.list=Dimension %d: %d forced chunks: %s
+commands.forceLoad.forced=Chunk [%d, %d] is force loaded in dimension %d
+commands.forceLoad.notForced=Chunk [%d, %d] is not force loaded in dimension %d
+commands.forceLoad.tooMany=At most %d chunks may be force loaded per dimension or selected at once
+commands.forceLoad.add.unchanged=All selected chunks are already force loaded
+commands.forceLoad.remove.unchanged=None of the selected chunks are force loaded
+
+commands.gamemode.fail.other=%s does not have permission to use %s mode
+commands.gamemode.fail.self=You do not have permission to use %s mode
 
 commands.homo.usage=/homo [updateType]
 commands.homo.fail.differentBlockID=Different BlockID
 commands.homo.fail.differentMetadata=Different Metadata
 
-commands.locate.usage=/locate <name>
+commands.locate.usage=/locate structure <structure> | /locate biome <biome>
+commands.locate.structureNotExist=Unknown structure: %s
 commands.locate.village.requirement=Villages can generate after the following conditions are met:
 commands.locate.village.ironPickaxe=Craft an iron pickaxe or war hammer (or better)
 commands.locate.village.day=Villages can only generate after day 60
+commands.locate.village.tournament=Villages do not generate in tournament worlds
 commands.locate.notFound=Can not find %s within %d blocks
-commands.locate.found=Found %s at %d, ?, %d, tp command is ready at clip board
+commands.locate.found=The nearest %s is at %s (%d blocks away)
 
-commands.locateBiome.usage=/locateBiome <name>
-commands.locateBiome.wrongBiomeName=Wrong biome name
-commands.locateBiome.notFound=Can not find %s within %d blocks
-commands.locateBiome.found=Found %s at %d, ?, %d, tp command is ready at clip board
+commands.locate.biome.invalid=Unknown biome: %s
+commands.locate.biome.not_found=Can not find %s within %d blocks
+commands.locate.biome.success=The nearest %s is at %s (%d blocks away)
 
+commands.pos1.usage=/pos1
+commands.pos2.usage=/pos2
 commands.pos.pos1NotSet=Pos1 not set
 commands.pos.pos2NotSet=Pos2 not set
 commands.pos.pos1Set=Pos1 set successfully at %d, %d, %d
@@ -63,7 +77,7 @@ commands.setblock.usage=/setblock <x> <y> <z> <blockID> [metadata] [updateType]
 commands.setblock.noChange=Nothing changed
 commands.setblock.success=Set block success
 
-commands.setWorldSpawn.usage=/setSpawn [x] [y] [z]
+commands.setWorldSpawn.usage=/setWorldSpawn [x y z]
 commands.setWorldSpawn.duplicate=The position you assigned is already the world's spawn point
 commands.setWorldSpawn.fail=Set world spawn point failed
 commands.setWorldSpawn.success=Successfully set world spawn point to %d, %d, %d

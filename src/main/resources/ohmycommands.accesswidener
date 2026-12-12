@@ -6,3 +6,25 @@ accessible field net/minecraft/EnumGameType id I
 accessible field net/minecraft/EnumDirection dx I
 accessible field net/minecraft/EnumDirection dy I
 accessible field net/minecraft/EnumDirection dz I
+
+accessible field net/minecraft/ChunkProviderGenerate strongholdGenerator Lnet/minecraft/MapGenStronghold;
+accessible field net/minecraft/ChunkProviderGenerate mapFeaturesEnabled Z
+accessible field net/minecraft/ChunkProviderGenerate villageGenerator Lnet/minecraft/MapGenVillage;
+accessible field net/minecraft/ChunkProviderGenerate mineshaftGenerator Lnet/minecraft/MapGenMineshaft;
+accessible field net/minecraft/ChunkProviderGenerate scatteredFeatureGenerator Lnet/minecraft/MapGenScatteredFeature;
+accessible field net/minecraft/ChunkProviderFlat structureGenerators Ljava/util/List;
+accessible field net/minecraft/MapGenBase rand Ljava/util/Random;
+accessible field net/minecraft/MapGenBase worldObj Lnet/minecraft/World;
+accessible field net/minecraft/MapGenBase random_number_index I
+accessible field net/minecraft/MapGenVillage field_82665_g I
+accessible field net/minecraft/MapGenScatteredFeature maxDistanceBetweenScatteredFeatures I
+accessible method net/minecraft/MapGenStructure canSpawnStructureAtCoords (II)Z
+accessible method net/minecraft/MapGenStructure getStructureStart (II)Lnet/minecraft/StructureStart;
+accessible field net/minecraft/MapGenStructure structureMap Ljava/util/Map;
+accessible field net/minecraft/MapGenVillage field_82666_h I
+accessible field net/minecraft/MapGenScatteredFeature minDistanceBetweenScatteredFeatures I
+accessible method net/minecraft/PlayerManager getOrCreateChunkWatcher (IIZ)Lnet/minecraft/PlayerInstance;
+
+accessible field net/minecraft/ChunkProviderServer currentChunkLoader Lnet/minecraft/IChunkLoader;
+accessible field net/minecraft/AnvilChunkLoader chunkSaveLocation Ljava/io/File;
+accessible method net/minecraft/MapGenStructure getCoordList ()Ljava/util/List;

@@ -1,25 +1,13 @@
 package moddedmite.ohmycommands.structure.structures;
 
-import moddedmite.ohmycommands.structure.RegionStructure;
-import moddedmite.ohmycommands.util.ChunkRand;
-import net.minecraft.BiomeGenBase;
-import net.minecraft.ChunkPosition;
-import net.minecraft.World;
+import moddedmite.ohmycommands.structure.NativeStructure;
+import net.minecraft.MapGenNetherBridge;
 
-import java.util.List;
-import java.util.Random;
+/** Locates the world's native netherfortress generator. */
+public class NetherFortressStructure extends NativeStructure {
 
-public class NetherFortressStructure extends RegionStructure {
-    public NetherFortressStructure(String key, int spacing, int separation, int salt, List<BiomeGenBase> validBiomes) {
-        super(key, spacing, separation, salt, validBiomes);
-    }
-
-    @Override
-    public ChunkPosition getInRegion(Random rand, World world, int regionX, int regionZ) {
-        ChunkRand.setWeakSeed(rand, world.getSeed(), regionX, regionZ);
-        rand.nextInt();
-        if (rand.nextInt(3) == 0 && (regionX == (regionX >> 4 << 4) + 4 + rand.nextInt(8)) && (regionZ == (regionZ >> 4 << 4) + 4 + rand.nextInt(8)))
-            return new ChunkPosition(regionX << 4, 0, regionZ << 4);
-        return null;
+    /** Creates a server-side locator with the specified command key. */
+    public NetherFortressStructure(String key) {
+        super(key, generator -> generator instanceof MapGenNetherBridge, start -> true);
     }
 }
